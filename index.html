@@ -17,6 +17,7 @@
 <div id="results" hidden></div></form>
 <nav>
 <button class="selected" data-action="home"><i data-icon="map"></i>Bản đồ</button>
+<button data-action="flood" aria-label="Ngập" title="Nguy cơ ngập năm 2026"><i data-icon="wave"></i><span>Ngập 2026</span></button>
 <button data-action="news"><i data-icon="news"></i><span>Bản tin</span></button>
 <button data-action="data"><i data-icon="db"></i><span>Dữ liệu</span></button>
 <button data-action="help" aria-label="Hướng dẫn"><i data-icon="help"></i></button>
@@ -44,6 +45,7 @@
 <button data-action="polygon" title="Đo diện tích"><i data-icon="polygon"></i></button></div>
 </div>
 <button class="primary report" data-action="report"><i data-icon="chart"></i><span>Báo cáo nhanh</span><i data-icon="right"></i></button>
+<div id="floodStrip" hidden><button data-action="flood" id="floodBack"></button><button data-action="clearFlood" aria-label="Xóa lớp tham chiếu ngập"><i data-icon="x"></i></button></div>
 <div id="measure" hidden></div>
 <div id="legend"><button class="title" data-action="legend" aria-expanded="true"><i data-icon="layers"></i>Chú giải<i data-icon="minus"></i></button><div id="key"></div></div>
 <div id="timebar"><div id="modes"><button data-mode="obs" class="active"><i data-icon="wave"></i>Quan trắc</button><button data-mode="forecast"><i data-icon="trend"></i>Dự báo</button></div><div id="timeline" hidden></div></div>

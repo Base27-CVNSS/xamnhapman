@@ -2,6 +2,12 @@
 
 Ứng dụng bản đồ tĩnh bằng tiếng Việt của Base27-CVNSS. Dữ liệu lưu ngày **22/12/2026**, múi giờ Việt Nam (UTC+7). Giao diện được xây dựng độc lập dựa trên [bản đồ tham khảo OpenGIS](https://xamnhapman.opengis.vn/ban-do) và bộ WFS do chủ kho cung cấp. Không yêu cầu tài khoản hoặc khóa API.
 
+## Nguy cơ ngập đô thị 2026
+
+- [Mở danh mục ngập](https://base27-cvnss.github.io/xamnhapman/#ngap) để lọc 83 mục do mưa và 39 do triều của PC08, đối chiếu 24 tuyến thường ngập nặng, xem các đường và giao lộ tham khảo trên lớp WFS, xuất CSV.
+- [So sánh hai ảnh tại thiết bị](https://base27-cvnss.github.io/xamnhapman/#so-anh) hoặc [xem ba ví dụ đã đối chiếu](https://base27-cvnss.github.io/xamnhapman/#doi-chieu). Ảnh do người xem tự chọn, không gửi lên GitHub.
+- [Đánh giá, giới hạn, nguồn và lộ trình kỹ thuật](NGAP-2026.md). Danh mục 2026 phản ánh nguy cơ. Chưa có dữ liệu ngập trực tiếp, camera tự động hoặc chỉ đường. Không cộng danh mục này vào 159 vị trí toàn thành phố.
+
 ## Mở ứng dụng
 
 - [Bản đồ trên GitHub Pages](https://base27-cvnss.github.io/xamnhapman/) khi kho đã bật Pages.

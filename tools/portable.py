@@ -22,7 +22,7 @@ html=html.replace('assets/mark.svg',url('assets/mark.svg','image/svg+xml'))
 html=html.replace('<script src="vendor/leaflet.min.js"></script>','<script>'+text('vendor/leaflet.min.js')+'\n</script>')
 parts={p.name:b64(p) for p in sorted((root/'data').glob('*')) if p.suffix in ('.bin','.json')}
 assert all(k in parts for k in ('layers.json','stations.json','context.bin','iot.json'))
-files=['catalog.js','atlas.js','stations.js','reports.js','app.js']
+files=['catalog.js','atlas.js','stations.js','reports.js','compare.js','flood.js','app.js']
 modules={name:text('assets/'+name) for name in files}
 entry="""<script type="application/json" id="atlasData">"""+json.dumps(parts,separators=(',',':'))+"""</script>
 <script type="module">

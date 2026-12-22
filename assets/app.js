@@ -1,6 +1,7 @@
 import {levels,icons,mark,groups,catalog,land,esc,num,date,fold,ll,bounds,salt,coord} from './catalog.js'
 import {createAtlas,load,unpack} from './atlas.js'
 import {stationLabels,measureTools} from './stations.js'
+import {floodPanel} from './flood.js'
 import {reports} from './reports.js'
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
 let toastTimer
@@ -206,9 +207,13 @@ async function start(){
   }
   $('#noLevel').onclick=()=>set(null)
  }
+ const floods=floodPanel({map,atlas,json,dialog,popup,prepare:()=>{
+  pause();measure.stop();closeSide();map.closePopup();atlas.highlight(null);district.value=''
+ }})
  const actions={
+  flood(){pause();floods.open()},clearFlood:floods.clear,
   levels:configure,
-  home(){measure.stop();district.value='';map.closePopup();atlas.highlight(null);home();closeSide()},
+  home(){floods.clear();measure.stop();district.value='';map.closePopup();atlas.highlight(null);home();closeSide()},
   in:()=>map.zoomIn(.75),out:()=>map.zoomOut(.75),side:()=>side(),
   legend(){collapseLegend(!$('#legend').classList.contains('shrunk'));refresh()},
   locate:()=>map.locate({timeout:12000}),line:()=>measure.start('line'),polygon:()=>measure.start('polygon'),
@@ -234,6 +239,12 @@ async function start(){
   }
  },true)
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
+ function floodLink(){
+  const page=new Map([['#ngap','pc'],['#doi-chieu','guide'],['#so-anh','photo']]).get(location.hash)
+  if(page){pause();floods.open(page)}
+ }
+ window.addEventListener('hashchange',floodLink)
+ floodLink()
  window.addEventListener('resize',()=>{map.invalidateSize();refresh()})
 }
 start().catch(fail)

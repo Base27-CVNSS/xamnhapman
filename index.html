@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d4d">
+<title>Bản đồ xâm nhập mặn · TP. Hồ Chí Minh</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header>
+<button class="brand" data-action="home" title="Về toàn cảnh"><img src="assets/mark.svg" alt=""><span>Xâm nhập mặn<small>TP. HỒ CHÍ MINH</small></span></button>
+<form id="search" role="search">
+<i data-icon="search"></i><input type="search" aria-label="Tìm kiếm" id="query" autocomplete="off" placeholder="Tìm địa điểm, trạm đo, công trình thủy lợi…"><kbd>/</kbd>
+<div id="results" hidden></div></form>
+<nav>
+<button class="selected" data-action="home"><i data-icon="map"></i>Bản đồ</button>
+<button data-action="news"><i data-icon="news"></i><span>Bản tin</span></button>
+<button data-action="data"><i data-icon="db"></i><span>Dữ liệu</span></button>
+<button data-action="help" aria-label="Hướng dẫn"><i data-icon="help"></i></button>
+</nav>
+</header>
+<main>
+<div id="shade" data-action="side"></div>
+<aside>
+<div class="sideTitle"><i data-icon="layers"></i><h1>Lớp bản đồ</h1><button data-action="side" aria-label="Ẩn bảng lớp"><i data-icon="collapse"></i></button></div>
+<div class="scroll">
+<div id="area"><i data-icon="pin"></i><select id="district" aria-label="Chọn vùng quan tâm"><option value="">Toàn TP. Hồ Chí Minh</option></select><i data-icon="down"></i></div>
+<div id="groups"></div>
+</div>
+<div id="base"><h2>Bản đồ nền</h2>
+<div><button data-base="atlas" aria-pressed="true"><span></span>Địa lý</button><button data-base="osm"><span></span>Đường phố</button><button data-base="sat"><span></span>Vệ tinh</button></div></div>
+</aside>
+<section id="stage" aria-label="Bản đồ tương tác">
+<div id="map"></div><div id="loading" role="status">Đang tải bản đồ…</div>
+<div class="toolbar">
+<button data-action="side" id="showSide" aria-label="Mở bảng lớp" title="Lớp bản đồ"><i data-icon="layers"></i></button>
+<div><button data-action="in" title="Phóng to"><i data-icon="plus"></i></button><button data-action="out" title="Thu nhỏ"><i data-icon="minus"></i></button>
+<button data-action="home" title="Toàn cảnh"><i data-icon="fit"></i></button></div>
+<button data-action="locate" title="Vị trí của tôi"><i data-icon="target"></i></button>
+<div><button data-action="line" title="Đo khoảng cách"><i data-icon="ruler"></i></button>
+<button data-action="polygon" title="Đo diện tích"><i data-icon="polygon"></i></button></div>
+</div>
+<button class="primary report" data-action="report"><i data-icon="chart"></i><span>Báo cáo nhanh</span><i data-icon="right"></i></button>
+<div id="measure" hidden></div>
+<div id="legend"><button class="title" data-action="legend" aria-expanded="true"><i data-icon="layers"></i>Chú giải<i data-icon="minus"></i></button><div id="key"></div></div>
+<div id="timebar"><div id="modes"><button data-mode="obs" class="active"><i data-icon="wave"></i>Quan trắc</button><button data-mode="forecast"><i data-icon="trend"></i>Dự báo</button></div><div id="timeline" hidden></div></div>
+<div id="status"><span id="snapshot"></span><span id="coords"></span></div>
+<div role="status" id="toast" hidden></div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div id="dialogHead"><h2 id="dialogTitle"></h2><button data-action="close" aria-label="Đóng"><i data-icon="x"></i></button></div><div id="dialogBody"></div></dialog>
+<noscript>Vui lòng bật JavaScript để xem bản đồ.</noscript>
+<script src="vendor/leaflet.min.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body></html>
